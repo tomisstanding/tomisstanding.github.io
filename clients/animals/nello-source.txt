@@ -1,0 +1,5 @@
+Nello rabbit asset: animals/nello.png
+Created with the built-in image generation tool. Style reference: animals/create.png.
+Final generation prompt:
+Use case: illustration-story. Create one new rabbit illustration for a woodland client website. The supplied cat is a STYLE REFERENCE ONLY, do not include a cat. A naturalistic small wild rabbit sitting on its haunches, side three-quarter view facing left, both ears upright with a slight difference in angle, all feet and fluffy tail visible, grounded seated pose. Antique natural history graphite/black ink drawing, fine scratchy fur lines and cross hatching matching the reference. No color, no cartoon features, no thick vector outline, no shadow, no ground, no background, no text. Full body centered, fills about 88% of a square canvas with modest transparent margins. Genuine transparent background outside the animal, preserve light opaque fur interiors so trees will not show through the rabbit. Readable silhouette and detailed face at 60px display size.
+

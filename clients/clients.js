@@ -13,13 +13,15 @@ const clients = [
   {id:'oceanfoam',name:'Oceanfoam',category:'Movement & wellness',url:'https://oceanfoam.com/',description:'A movement and recovery brand creating foam rollers, workout mats, and accessories using algae and recycled materials.',work:"A hands-on role in bringing Oceanfoam’s website to life. I helped build most of the site, turning the brand’s vision into a working ecommerce experience.",services:["Ecommerce development"]},
   {id:'tare',name:'Tare Market',category:'Sustainable retail',url:'https://www.thetaremarket.com/',description:'A sustainability-focused market offering bulk groceries, refillable essentials, and low-waste products for everyday living.',work:"Bringing low-waste shopping online. I built Tare Market’s Shopify store, giving its sustainable products a dedicated ecommerce home.",services:["Shopify store build"]},
   {id:'richwife',name:'Rich Wife',category:'Apparel & accessories',url:'https://richwife.com/',description:'An apparel and accessories brand with signature caps, clothing, and a playful approach to personal style.',work:"Custom functionality for a brand with its own point of view. I built tailored features for Rich Wife’s collection pages and product detail pages.",services:["Custom functionality", "Collection pages", "PDP development"]},
-  {id:'served',name:'Served',category:'Home & entertaining',url:'https://shopserved.com/',description:'An insulated serveware brand making transportable bowls and pitchers that keep food and drinks hot or cold.',work:"Helping bring Served’s products to the table and online. I helped build the brand’s ecommerce store.",services:["Ecommerce development"]}
+  {id:'served',name:'Served',category:'Home & entertaining',url:'https://shopserved.com/',description:'An insulated serveware brand making transportable bowls and pitchers that keep food and drinks hot or cold.',work:"Helping bring Served’s products to the table and online. I helped build the brand’s ecommerce store.",services:["Ecommerce development"]},
+  {id:'nello',name:'Nello',category:'Health & wellness',url:'https://drinknello.com/',description:'A wellness brand creating flavored drink mixes and supplements for everyday routines.',work:'Keeping Nello’s DTC experience moving forward. I help manage the brand’s website through regular updates and ecommerce strategy.',services:['Website management','Ecommerce strategy']}
 ];
 
 const animals = [
   ['create.png','13%','72%',1,'130px'],['olyra.png','30%','61%',1,'114px'],['kevins.png','45%','64%',1,'124px'],['ctwf.png','9%','23%',1,'62px'],['koia.png','64%','57%',1,'155px'],
   ['create.png','53%','48%',1,'88px'],['jpress.png','72%','30%',1,'70px'],['unbound.png','27%','75%',1,'108px'],['somera.png','41%','46%',1,'72px'],['ohana-realty.png','74%','71%',1,'135px'],
-  ['lym.png','83%','18%',1,'78px'],['oceanfoam.png','95%','69%',1,'105px'],['tare.png','36%','78%',1,'148px'],['richwife.png','53%','78%',1,'126px'],['served.png','66%','84%',1,'164px']
+  ['lym.png','83%','18%',1,'78px'],['oceanfoam.png','95%','69%',1,'105px'],['tare.png','36%','78%',1,'148px'],['richwife.png','53%','78%',1,'126px'],['served.png','66%','84%',1,'164px'],
+  ['nello.png','22%','56%',1,'64px']
 ];
 
 const field = document.querySelector('#animal-field');

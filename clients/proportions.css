@@ -62,3 +62,15 @@
 @media (max-width: 680px) {
   .animal[data-id='richwife'] { --x: calc(54% - 10px) !important; --ground-shift: -24px; }
 }
+
+/* Nello's rabbit sits in the clearing with a cat-sized footprint. */
+.animal[data-id='nello'] { --animal-size: 64px !important; --ground-shift: 0px; }
+@media (min-width: 681px) and (max-width: 900px) {
+  .animal[data-id='nello'] { --animal-size: 52px !important; }
+}
+@media (max-width: 680px) {
+  .animal[data-id='nello'] { --x: 22% !important; --y: 58% !important; --animal-size: 44px !important; }
+}
+/* Preserve the rabbit's light fur instead of turning its opaque interior black. */
+.animal[data-id='nello'] .animal-face,
+.company-key-art[src='animals/nello.png'] { filter: grayscale(1) contrast(1.15) !important; }
