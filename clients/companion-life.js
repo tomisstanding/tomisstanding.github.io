@@ -7,25 +7,26 @@
   const guide = document.querySelector('.field-guide');
   // Clips use source-image coordinates with overlap at the joints.
   const rigs = {
-    "create": {"width":200,"height":159,"part":"head","moving":"M133 0H200V80L172 79L155 76L140 64L132 49Z","body":"M0 0H200V159H0Z M136 0H200V74L175 73L158 70L143 59L136 47Z","pivot":[150,67],"angles":[-7,4],"duration":2300,"behind":false},
-    "olyra": {"width":199,"height":136,"part":"tail","moving":"M0 0H76V34L56 36L46 47L44 58H30L0 48Z","body":"M0 0H199V136H0Z M0 0H76V30L56 32L42 45L34 53H0Z","pivot":[43,52],"angles":[-9,7],"duration":2600,"behind":true},
-    "kevins": {"width":200,"height":123,"part":"tail","moving":"M0 0H59V58L51 68L49 78L60 85L52 92H0Z","body":"M0 0H200V123H0Z M0 0H59V55L49 65L46 75L51 82L44 88H0Z","pivot":[54,81],"angles":[-8,5],"duration":2400,"behind":true},
-    "koia": {"width":199,"height":187,"part":"tail","moving":"M0 0H65V58L37 66L30 77L28 90L15 88L0 80Z","body":"M0 0H199V187H0Z M0 0H65V59L35 67L24 77L18 82L0 85Z","pivot":[23,82],"angles":[-7,6],"duration":3000,"behind":true},
-    "ohana-realty": {"width":198,"height":107,"part":"tail","moving":"M0 0H70V36L76 46L72 58L58 59L0 42Z","body":"M0 0H198V107H0Z M0 0H70V34L72 41L70 49L59 54H0Z","pivot":[71,48],"angles":[-8,5],"duration":2300,"behind":true},
-    "oceanfoam": {"width":199,"height":175,"part":"tail","moving":"M0 0H85V52L64 59L47 66L46 79L31 80L0 69Z","body":"M0 0H199V175H0Z M0 0H84V47L65 55L42 64L38 73L30 76H0Z","pivot":[43,75],"angles":[-8,7],"duration":2600,"behind":true},
-    "gigit": {"width":200,"height":159,"part":"head","moving":"M133 0H200V80L172 79L155 76L140 64L132 49Z","body":"M0 0H200V159H0Z M136 0H200V74L175 73L158 70L143 59L136 47Z","pivot":[150,67],"angles":[4,-5],"duration":2800,"behind":false},
-    "ctwf": {"width":61,"height":198,"part":"head","moving":"M0 0H61V52L35 48L0 50Z","pivot":[32,48],"angles":[-9,6],"duration":3000,"behind":true,"body":"M0 0H61V198H0Z M0 0H61V44L35 40L0 42Z"},
+    "create": {"width":200,"height":159,"part":"head","moving":"M133 0H200V80L172 79L155 76L140 64L132 49Z","body":"M0 0H200V159H0Z M143 0H200V72L175 73L158 70L145 58L143 48Z","pivot":[150,67],"angles":[-12,7],"duration":3200,"behind":false},
+    "olyra": {"width":199,"height":136,"part":"tail","moving":"M0 0H76V34L56 36L46 47L44 58H30L0 48Z","body":"M0 0H199V136H0Z M0 0H76V30L56 32L42 45L34 53H0Z","pivot":[43,52],"angles":[-14,11],"duration":2600,"behind":true},
+    "kevins": {"width":200,"height":123,"part":"tail","moving":"M0 0H70V35L52 55L46 65L46 75L54 82L49 88H0Z","body":"M0 0H200V123H0Z M0 0H70V35L52 52L44 63L43 73L48 80L43 85H0Z","pivot":[54,81],"angles":[-13,8],"duration":2400,"behind":true},
+    "koia": {"width":199,"height":187,"part":"tail","moving":"M0 0H65V58L37 66L30 77L28 90L15 88L0 80Z","body":"M0 0H199V187H0Z M0 0H65V59L35 67L24 77L18 82L0 85Z","pivot":[23,82],"angles":[-11,9],"duration":3000,"behind":true,"head":{"part":"head","moving":"M130 0H199V66L162 65L153 62L144 61L135 55Z","hole":"M134 0H199V59L163 59L155 56L147 55L140 49Z","pivot":[147,55],"angles":[-14,9],"duration":4500,"behind":false}},
+    "ohana-realty": {"width":198,"height":107,"part":"tail","moving":"M0 0H70V36L76 46L72 58L58 59L0 42Z","body":"M0 0H198V107H0Z M0 0H70V34L72 41L70 49L59 54H0Z","pivot":[71,48],"angles":[-13,8],"duration":2300,"behind":true},
+    "oceanfoam": {"width":199,"height":175,"part":"tail","moving":"M0 0H85V52L64 59L47 66L46 79L31 80L0 69Z","body":"M0 0H199V175H0Z M0 0H84V47L65 55L42 64L38 73L30 76H0Z","pivot":[43,75],"angles":[-13,11],"duration":2600,"behind":true,"head":{"part":"head","moving":"M128 0H199V79L171 79Q164 80 159 78Q147 76 139 70L128 65Z","hole":"M131 0H199V76L171 76Q164 77 159 75Q148 73 141 67L131 62Z","pivot":[151,73],"angles":[-11,7],"duration":4000,"behind":false}},
+    "gigit": {"width":200,"height":159,"part":"head","moving":"M133 0H200V80L172 79L155 76L140 64L132 49Z","body":"M0 0H200V159H0Z M143 0H200V72L175 73L158 70L145 58L143 48Z","pivot":[150,67],"angles":[7,-9],"duration":3500,"behind":false},
+    "ctwf": {"width":61,"height":198,"part":"head","moving":"M0 0H61V52L35 48L0 50Z","pivot":[32,48],"angles":[-15,10],"duration":3600,"behind":true,"body":"M0 0H61V198H0Z M0 0H61V44L35 40L0 42Z"},
     "jpress": {"width":199,"height":146,"part":"wings","left":"M0 45H96V146H0Z","right":"M116 45H199V146H116Z","center":"M0 0H199V45H116V146H96V45H0Z","pivot":[106,63],"scaleX":0.5,"duration":3100,"behind":true},
-    "unbound": {"width":198,"height":111,"part":"head","moving":"M146 30H198V76L158 79L146 66Z","pivot":[155,65],"angles":[-10,2],"duration":4000,"behind":true,"body":"M0 0H198V111H0Z M158 30H198V76L165 77L153 66Z"},
-    "tare": {"width":158,"height":199,"part":"neck","moving":"M126 0H158V89L145 101L128 100L124 90L137 81L130 59Z","pivot":[142,89],"angles":[-5,4],"duration":4200,"behind":true,"body":"M0 0H158V199H0Z M126 0H158V78L146 90L136 92L135 82L137 79L130 59Z"},
-    "richwife": {"width":200,"height":128,"part":"flipper","moving":"M113 93L141 92V104H170V128H108Z","pivot":[128,101],"angles":[-8,0],"duration":2800,"behind":true,"body":"M0 0H200V128H0Z M121 100L139 97V106H170V128H116V107Z"},
-    "served": {"width":199,"height":119,"part":"tail","moving":"M0 0H27V27L17 48L16 76L12 102H0Z","pivot":[21,11],"angles":[10,-4],"duration":2800,"behind":true,"body":"M0 0H199V119H0Z M0 0H21L12 36L13 72L11 102H0Z"}
+    "unbound": {"width":198,"height":111,"part":"head","moving":"M146 30H198V76L158 79L146 66Z","pivot":[155,65],"angles":[-16,4],"duration":4200,"behind":true,"body":"M0 0H198V111H0Z M158 30H198V76L165 77L153 66Z"},
+    "tare": {"width":158,"height":199,"part":"neck","moving":"M126 0H158V89L145 101L128 100L124 90L137 81L130 59Z","pivot":[142,89],"angles":[-8,6],"duration":4600,"behind":true,"body":"M0 0H158V199H0Z M126 0H158V78L146 90L136 92L135 82L137 79L130 59Z"},
+    "richwife": {"width":200,"height":128,"part":"flipper","moving":"M113 93L141 92V104H170V128H108Z","pivot":[128,101],"angles":[-12,0],"duration":3000,"behind":true,"body":"M0 0H200V128H0Z M121 100L139 97V106H170V128H116V107Z"},
+    "served": {"width":199,"height":119,"part":"tail","moving":"M0 0H27V27L17 48L16 76L12 102H0Z","pivot":[21,11],"angles":[15,-7],"duration":2800,"behind":true,"body":"M0 0H199V119H0Z M0 0H21L12 36L13 72L11 102H0Z"}
   };
-  const durations = { nello: 2000, somera: 3200, lym: 4200 };
-  for (const [id, rig] of Object.entries(rigs)) durations[id] = rig.duration;
+  const durations = { nello: 2400, somera: 3200, lym: 4600 };
+  for (const [id, rig] of Object.entries(rigs)) durations[id] = Math.max(rig.duration, rig.head?.duration || 0);
   let next = 0;
   let restTimer = null;
   const active = new Map();
+  const reactions = new Map();
 
   for (const button of companions) {
     const id = button.dataset.id;
@@ -82,18 +83,50 @@
         ${image('center')}
       </svg>`;
     }
+    const parts = [{...rig, clip: 'moving'}, ...(rig.head ? [{...rig.head, clip: 'head'}] : [])];
     const body = image('body').replace('<image ', '<image class="companion-body" ');
-    const joint = `<g class="companion-joint" data-motion="${rig.part}" style="transform-origin:${rig.pivot[0] / rig.width * 100}% ${rig.pivot[1] / rig.height * 100}%;--turn:${rig.angles[0]}deg;--counter:${rig.angles[1]}deg;--action-length:${rig.duration}ms">${image('moving')}</g>`;
+    const joint = part => `<g class="companion-joint" data-motion="${part.part}" style="transform-origin:${part.pivot[0] / rig.width * 100}% ${part.pivot[1] / rig.height * 100}%;--turn:${part.angles[0]}deg;--counter:${part.angles[1]}deg;--action-length:${part.duration}ms">${image(part.clip)}</g>`;
     return `<svg viewBox="0 0 ${rig.width} ${rig.height}" focusable="false">
-      <defs>${clip('body', rig.body)}${clip('moving', rig.moving)}</defs>
-      ${rig.behind ? joint + body : body + joint}
+      <defs>${clip('body', rig.body + (rig.head?.hole || ''))}${parts.map(part => clip(part.clip, part.moving)).join('')}</defs>
+      ${parts.filter(part => part.behind).map(joint).join('')}${body}${parts.filter(part => !part.behind).map(joint).join('')}
     </svg>`;
   }
 
   function stop(button) {
     window.clearTimeout(active.get(button));
-    button.classList.remove('is-living');
+    window.clearTimeout(reactions.get(button));
+    reactions.delete(button);
+    button.classList.remove('is-living', 'is-listening');
+    button.style.removeProperty('--listen-turn');
     active.delete(button);
+  }
+
+  function queueReaction(source) {
+    const flutter = ['somera', 'jpress'].includes(source.dataset.id);
+    if (!flutter && (!source.querySelector('[data-motion="tail"]') || Math.random() > .35)) return;
+    reactions.set(source, window.setTimeout(() => {
+      reactions.delete(source);
+      if (!active.has(source) || active.size >= 3 || document.hidden || motion.matches || !guide.hidden) return;
+      const origin = source.getBoundingClientRect();
+      let closest = null;
+      let distance = Math.min(window.innerWidth, window.innerHeight) * .45;
+      for (const button of companions) {
+        if (button === source || active.has(button) || !button.querySelector('.owl-head, .rabbit-ear, [data-motion="head"], [data-motion="neck"]')) continue;
+        const bounds = button.getBoundingClientRect();
+        const separation = Math.hypot(bounds.x + bounds.width / 2 - origin.x - origin.width / 2, bounds.y + bounds.height / 2 - origin.y - origin.height / 2);
+        if (separation < distance) { closest = button; distance = separation; }
+      }
+      if (!closest) return;
+      const rig = rigs[closest.dataset.id];
+      const angles = (rig?.head || rig)?.angles || (closest.dataset.id === 'lym' ? [-18, 14] : [-12, 5]);
+      const target = closest.getBoundingClientRect();
+      const transform = getComputedStyle(closest.querySelector('.companion-art')).transform;
+      const mirrored = transform !== 'none' && new DOMMatrix(transform).a < 0;
+      const direction = (origin.x + origin.width / 2 < target.x + target.width / 2 ? -1 : 1) * (mirrored ? -1 : 1);
+      const turn = angles.find(angle => Math.sign(angle) === direction) ?? angles[0];
+      // A reaction is one gesture, never another call through the chain.
+      if (play(closest, false, true)) closest.style.setProperty('--listen-turn', `${turn}deg`);
+    }, 550));
   }
 
   function schedule(delay = 1600 + Math.random() * 700) {
@@ -120,14 +153,17 @@
     }, delay);
   }
 
-  function play(button, greeting = false) {
+  function play(button, greeting = false, listening = false) {
     if (document.hidden || motion.matches || !guide.hidden || active.has(button)) return;
     if (active.size >= 3) {
       if (!greeting) return;
       stop(active.keys().next().value);
     }
+    button.classList.toggle('is-listening', listening);
     button.classList.add('is-living');
     active.set(button, window.setTimeout(() => stop(button), durations[button.dataset.id]));
+    if (!listening) queueReaction(button);
+    return true;
   }
 
   function sync() {

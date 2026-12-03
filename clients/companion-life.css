@@ -7,20 +7,20 @@
 .companion-art > svg { display: block; width: 100%; height: 100%; overflow: visible; filter: brightness(0); }
 .animal[data-id='nello'] .companion-art > svg { filter: grayscale(1) contrast(1.15); }
 .rabbit-ear { transform-box: view-box; transform-origin: 32.3% 25.9%; }
-.animal.is-living .rabbit-ear { animation: rabbit-listen 2s ease-in-out; }
+.animal.is-living .rabbit-ear { animation: rabbit-listen 2.4s ease-in-out; }
 .animal[data-id='somera'].is-living .companion-art { animation: butterfly-visit 3.2s ease-in-out; }
 .butterfly-wing { transform-box: view-box; transform-origin: 50% 57%; }
 .animal.is-living .butterfly-wing { animation: butterfly-wingbeat .24s ease-in-out 13; }
 .animal.is-living .butterfly-wing-right { animation-delay: .025s; }
 .owl-head { transform-box: view-box; transform-origin: 73% 36%; }
-.animal.is-living .owl-head { animation: owl-look 4.2s ease-in-out; }
+.animal.is-living .owl-head { animation: owl-look 4.6s ease-in-out; }
 
 @keyframes rabbit-listen {
   0%, 100% { rotate: 0deg; }
-  20% { rotate: -9deg; }
-  33% { rotate: 3deg; }
+  20% { rotate: -12deg; }
+  33% { rotate: 5deg; }
   48% { rotate: 0deg; }
-  65% { rotate: -6deg; }
+  65% { rotate: -9deg; }
   80% { rotate: 1deg; }
 }
 @keyframes butterfly-visit {
@@ -36,8 +36,8 @@
 }
 @keyframes owl-look {
   0%, 100% { rotate: 0deg; scale: 1; }
-  22%, 40% { rotate: -12deg; scale: .97 1; }
-  64%, 78% { rotate: 9deg; scale: 1; }
+  22%, 48% { rotate: -18deg; scale: .97 1; }
+  68%, 80% { rotate: 14deg; scale: 1; }
 }
 
 /* Separate joints keep paws, feet, shells, and perches planted in the drawing. */
@@ -51,8 +51,8 @@
 .animal.is-living .moth-wing-right { animation-delay: .025s; }
 @keyframes companion-look {
   0%, 100% { rotate: 0deg; }
-  25%, 42% { rotate: var(--turn); }
-  65%, 78% { rotate: var(--counter); }
+  22%, 48% { rotate: var(--turn); }
+  68%, 80% { rotate: var(--counter); }
 }
 @keyframes companion-tail {
   0%, 100% { rotate: 0deg; }
@@ -64,7 +64,20 @@
 }
 @keyframes moth-wingbeat {
   0%, 100% { scale: 1 1; }
-  50% { scale: .55 1; }
+  50% { scale: .35 1; }
+}
+
+
+/* A quick glance and a held listening pose make nearby activity feel connected. */
+.animal.is-listening .companion-joint[data-motion='head'],
+.animal.is-listening .companion-joint[data-motion='neck'],
+.animal.is-listening .owl-head,
+.animal.is-listening .rabbit-ear { animation-name: companion-listen; }
+.animal.is-listening .companion-joint[data-motion='tail'] { animation: none; }
+@keyframes companion-listen {
+  0%, 100% { rotate: 0deg; }
+  18%, 55% { rotate: var(--listen-turn); }
+  75% { rotate: calc(var(--listen-turn) * .6); }
 }
 
 @media (max-width: 680px) {
