@@ -1,0 +1,79 @@
+/* Only artwork moves; positions, labels, and touch targets stay anchored. */
+.companion-art {
+  display: block; position: relative; z-index: 1;
+  width: 116%; height: var(--animal-size); margin-left: -8%;
+  pointer-events: none; transform-origin: 50% 92%;
+}
+.companion-art > svg { display: block; width: 100%; height: 100%; overflow: visible; filter: brightness(0); }
+.animal[data-id='nello'] .companion-art > svg { filter: grayscale(1) contrast(1.15); }
+.rabbit-ear { transform-box: view-box; transform-origin: 32.3% 25.9%; }
+.animal.is-living .rabbit-ear { animation: rabbit-listen 2s ease-in-out; }
+.animal[data-id='somera'].is-living .companion-art { animation: butterfly-visit 3.2s ease-in-out; }
+.butterfly-wing { transform-box: view-box; transform-origin: 50% 57%; }
+.animal.is-living .butterfly-wing { animation: butterfly-wingbeat .24s ease-in-out 13; }
+.animal.is-living .butterfly-wing-right { animation-delay: .025s; }
+.owl-head { transform-box: view-box; transform-origin: 73% 36%; }
+.animal.is-living .owl-head { animation: owl-look 4.2s ease-in-out; }
+
+@keyframes rabbit-listen {
+  0%, 100% { rotate: 0deg; }
+  20% { rotate: -9deg; }
+  33% { rotate: 3deg; }
+  48% { rotate: 0deg; }
+  65% { rotate: -6deg; }
+  80% { rotate: 1deg; }
+}
+@keyframes butterfly-visit {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  24% { translate: -4px -7px; rotate: -6deg; }
+  48% { translate: 8px -12px; rotate: 8deg; }
+  72% { translate: 12px -5px; rotate: -4deg; }
+  90% { translate: 3px -2px; rotate: 2deg; }
+}
+@keyframes butterfly-wingbeat {
+  0%, 100% { scale: 1 1; }
+  50% { scale: .25 1; }
+}
+@keyframes owl-look {
+  0%, 100% { rotate: 0deg; scale: 1; }
+  22%, 40% { rotate: -12deg; scale: .97 1; }
+  64%, 78% { rotate: 9deg; scale: 1; }
+}
+
+/* Separate joints keep paws, feet, shells, and perches planted in the drawing. */
+.companion-joint { transform-box: view-box; }
+.animal.is-living .companion-joint { animation: companion-look var(--action-length) ease-in-out; }
+.animal.is-living .companion-joint[data-motion='tail'] { animation-name: companion-tail; }
+.animal[data-id='gigit'] .companion-art,
+.animal[data-id='oceanfoam'] .companion-art { transform: scaleX(-1); }
+.moth-wing { transform-box: view-box; transform-origin: 53.27% 43.15%; }
+.animal.is-living .moth-wing { animation: moth-wingbeat .6s ease-in-out 5; }
+.animal.is-living .moth-wing-right { animation-delay: .025s; }
+@keyframes companion-look {
+  0%, 100% { rotate: 0deg; }
+  25%, 42% { rotate: var(--turn); }
+  65%, 78% { rotate: var(--counter); }
+}
+@keyframes companion-tail {
+  0%, 100% { rotate: 0deg; }
+  18% { rotate: var(--turn); }
+  35% { rotate: var(--counter); }
+  52% { rotate: calc(var(--turn) * .7); }
+  69% { rotate: calc(var(--counter) * .65); }
+  86% { rotate: calc(var(--turn) * .3); }
+}
+@keyframes moth-wingbeat {
+  0%, 100% { scale: 1 1; }
+  50% { scale: .55 1; }
+}
+
+@media (max-width: 680px) {
+  .companion-art { height: calc(var(--animal-size) * 1.1); }
+  .animal[data-id='somera'] .companion-art { transform: rotate(-21deg); }
+  .animal[data-id='jpress'] .companion-art { transform: rotate(18deg); }
+  .animal[data-id='koia'] .companion-art,
+  .animal[data-id='tare'] .companion-art { transform: scaleX(-1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .companion-art, .companion-art * { animation: none !important; }
+}

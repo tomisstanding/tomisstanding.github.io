@@ -102,6 +102,10 @@ document.addEventListener('pointerdown',event => {
 
 function playReaction(button) {
   if (reduceMotion.matches) return;
+  if (button.classList.contains('has-life')) {
+    button.dispatchEvent(new Event('companion-greet'));
+    return;
+  }
   button.classList.remove('is-reacting');
   void button.offsetWidth;
   button.classList.add('is-reacting');
