@@ -15,8 +15,8 @@
 
 @keyframes rabbit-listen {
   0%, 100% { rotate: 0deg; }
-  20% { rotate: -9.5deg; }
-  33% { rotate: 4deg; }
+  20% { rotate: -7.88deg; }
+  33% { rotate: 3.35deg; }
   48% { rotate: 0deg; }
   65% { rotate: -6.5deg; }
   80% { rotate: 1deg; }
@@ -31,8 +31,8 @@
 
 @keyframes owl-look {
   0%, 100% { rotate: 0deg; scale: 1; }
-  22%, 48% { rotate: -15deg; scale: .97 1; }
-  68%, 80% { rotate: 11deg; scale: 1; }
+  22%, 48% { rotate: -13.05deg; scale: .97 1; }
+  68%, 80% { rotate: 9.05deg; scale: 1; }
 }
 
 /* Separate joints keep paws, feet, shells, and perches planted in the drawing. */

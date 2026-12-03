@@ -7,20 +7,21 @@
   const guide = document.querySelector('.field-guide');
   const field = document.querySelector('#animal-field');
   // Clips use source-image coordinates with overlap at the joints.
+  // Larger idle arcs borrow room from gestures to keep every joint within its artwork.
   const rigs = {
-    "create": {"width":200,"height":159,"part":"head","moving":"M133 0H200V80L172 79L155 76L140 64L132 49Z","body":"M0 0H200V159H0Z M143 0H200V72L175 73L158 70L145 58L143 48Z","pivot":[150,67],"angles":[-10,5],"duration":3200,"behind":false,"idle":[-2,2,4.8]},
-    "olyra": {"width":199,"height":136,"part":"tail","moving":"M0 0H76V34L56 36L46 47L44 58H30L0 48Z","body":"M0 0H199V136H0Z M0 0H76V30L56 32L42 45L34 53H0Z","pivot":[43,52],"angles":[-10.5,7.5],"duration":2600,"behind":true,"idle":[-3.5,3.5,3.2]},
-    "kevins": {"width":200,"height":123,"part":"tail","moving":"M0 0H70V35L52 55L46 65L46 75L54 82L49 88H0Z","body":"M0 0H200V123H0Z M0 0H70V35L52 52L44 63L43 73L48 80L43 85H0Z","pivot":[54,81],"angles":[-10,5.5],"duration":2400,"behind":true,"idle":[-3,2.5,4.3]},
-    "koia": {"width":199,"height":187,"part":"tail","moving":"M0 0H65V58L37 66L30 77L28 90L15 88L0 80Z","body":"M0 0H199V187H0Z M0 0H65V59L35 67L24 77L18 82L0 85Z","pivot":[23,82],"angles":[-8.5,6.5],"duration":3000,"behind":true,"head":{"part":"head","moving":"M130 0H199V66L162 65L153 62L144 61L135 55Z","hole":"M134 0H199V59L163 59L155 56L147 55L140 49Z","pivot":[147,55],"angles":[-12,7],"duration":4500,"behind":false,"idle":[-2,2,5.3]},"idle":[-2.5,2.5,4.6]},
-    "ohana-realty": {"width":198,"height":107,"part":"tail","moving":"M0 0H70V36L76 46L72 58L58 59L0 42Z","body":"M0 0H198V107H0Z M0 0H70V34L72 41L70 49L59 54H0Z","pivot":[71,48],"angles":[-10,5],"duration":2300,"behind":true,"idle":[-3,3,3.8]},
-    "oceanfoam": {"width":199,"height":175,"part":"tail","moving":"M0 0H85V52L64 59L47 66L46 79L31 80L0 69Z","body":"M0 0H199V175H0Z M0 0H84V47L65 55L42 64L38 73L30 76H0Z","pivot":[43,75],"angles":[-9.5,8],"duration":2600,"behind":true,"head":{"part":"head","moving":"M128 0H199V79L171 79Q164 80 159 78Q147 76 139 70L128 65Z","hole":"M131 0H199V76L171 76Q164 77 159 75Q148 73 141 67L131 62Z","pivot":[151,73],"angles":[-9,5],"duration":4000,"behind":false,"idle":[-2,2,4.9]},"idle":[-3.5,3,3.4]},
-    "gigit": {"width":200,"height":159,"part":"head","moving":"M133 0H200V80L172 79L155 76L140 64L132 49Z","body":"M0 0H200V159H0Z M143 0H200V72L175 73L158 70L145 58L143 48Z","pivot":[150,67],"angles":[5,-7],"duration":3500,"behind":false,"idle":[-2,2,5.7]},
-    "ctwf": {"width":61,"height":198,"part":"head","moving":"M0 0H61V52L35 48L0 50Z","pivot":[32,48],"angles":[-12,8],"duration":3600,"behind":true,"body":"M0 0H61V198H0Z M0 0H61V44L35 40L0 42Z","idle":[-3,2,4.6]},
+    "create": {"width":200,"height":159,"part":"head","moving":"M133 0H200V80L172 79L155 76L140 64L132 49Z","body":"M0 0H200V159H0Z M143 0H200V72L175 73L158 70L145 58L143 48Z","pivot":[150,67],"angles":[-8.7,3.7],"duration":3200,"behind":false,"idle":[-3.3,3.3,3.84]},
+    "olyra": {"width":199,"height":136,"part":"tail","moving":"M0 0H76V34L56 36L46 47L44 58H30L0 48Z","body":"M0 0H199V136H0Z M0 0H76V30L56 32L42 45L34 53H0Z","pivot":[43,52],"angles":[-8.23,5.23],"duration":2600,"behind":true,"idle":[-5.77,5.77,2.56]},
+    "kevins": {"width":200,"height":123,"part":"tail","moving":"M0 0H70V35L52 55L46 65L46 75L54 82L49 88H0Z","body":"M0 0H200V123H0Z M0 0H70V35L52 52L44 63L43 73L48 80L43 85H0Z","pivot":[54,81],"angles":[-8.05,3.88],"duration":2400,"behind":true,"idle":[-4.95,4.12,3.44]},
+    "koia": {"width":199,"height":187,"part":"tail","moving":"M0 0H65V58L37 66L30 77L28 90L15 88L0 80Z","body":"M0 0H199V187H0Z M0 0H65V59L35 67L24 77L18 82L0 85Z","pivot":[23,82],"angles":[-6.88,4.88],"duration":3000,"behind":true,"head":{"part":"head","moving":"M130 0H199V66L162 65L153 62L144 61L135 55Z","hole":"M134 0H199V59L163 59L155 56L147 55L140 49Z","pivot":[147,55],"angles":[-10.7,5.7],"duration":4500,"behind":false,"idle":[-3.3,3.3,4.24]},"idle":[-4.12,4.12,3.68]},
+    "ohana-realty": {"width":198,"height":107,"part":"tail","moving":"M0 0H70V36L76 46L72 58L58 59L0 42Z","body":"M0 0H198V107H0Z M0 0H70V34L72 41L70 49L59 54H0Z","pivot":[71,48],"angles":[-8.05,3.05],"duration":2300,"behind":true,"idle":[-4.95,4.95,3.04]},
+    "oceanfoam": {"width":199,"height":175,"part":"tail","moving":"M0 0H85V52L64 59L47 66L46 79L31 80L0 69Z","body":"M0 0H199V175H0Z M0 0H84V47L65 55L42 64L38 73L30 76H0Z","pivot":[43,75],"angles":[-7.23,6.05],"duration":2600,"behind":true,"head":{"part":"head","moving":"M128 0H199V79L171 79Q164 80 159 78Q147 76 139 70L128 65Z","hole":"M131 0H199V76L171 76Q164 77 159 75Q148 73 141 67L131 62Z","pivot":[151,73],"angles":[-7.7,3.7],"duration":4000,"behind":false,"idle":[-3.3,3.3,3.92]},"idle":[-5.77,4.95,2.72]},
+    "gigit": {"width":200,"height":159,"part":"head","moving":"M133 0H200V80L172 79L155 76L140 64L132 49Z","body":"M0 0H200V159H0Z M143 0H200V72L175 73L158 70L145 58L143 48Z","pivot":[150,67],"angles":[3.7,-5.7],"duration":3500,"behind":false,"idle":[-3.3,3.3,4.56]},
+    "ctwf": {"width":61,"height":198,"part":"head","moving":"M0 0H61V52L35 48L0 50Z","pivot":[32,48],"angles":[-10.05,6.7],"duration":3600,"behind":true,"body":"M0 0H61V198H0Z M0 0H61V44L35 40L0 42Z","idle":[-4.95,3.3,3.68]},
     "jpress": {"width":199,"height":146,"part":"wings","left":"M0 45H96V146H0Z","right":"M116 45H199V146H116Z","center":"M0 0H199V45H116V146H96V45H0Z","pivot":[106,63],"scaleX":0.5,"duration":3100,"behind":true},
-    "unbound": {"width":198,"height":111,"part":"head","moving":"M146 30H198V76L158 79L146 66Z","pivot":[155,65],"angles":[-13.5,3],"duration":4200,"behind":true,"body":"M0 0H198V111H0Z M158 30H198V76L165 77L153 66Z","idle":[-2.5,1,7.6]},
-    "tare": {"width":158,"height":199,"part":"neck","moving":"M126 0H158V89L145 101L128 100L124 90L137 81L130 59Z","pivot":[142,89],"angles":[-6.5,4.5],"duration":4600,"behind":true,"body":"M0 0H158V199H0Z M126 0H158V78L146 90L136 92L135 82L137 79L130 59Z","idle":[-1.5,1.5,6.2]},
-    "richwife": {"width":200,"height":128,"part":"flipper","moving":"M113 93L141 92V104H170V128H108Z","pivot":[128,101],"angles":[-9.5,0],"duration":3000,"behind":true,"body":"M0 0H200V128H0Z M121 100L139 97V106H170V128H116V107Z","idle":[-2.5,0,5.8]},
-    "served": {"width":199,"height":119,"part":"tail","moving":"M0 0H27V27L17 48L16 76L12 102H0Z","pivot":[21,11],"angles":[13,-4],"duration":2800,"behind":true,"body":"M0 0H199V119H0Z M0 0H21L12 36L13 72L11 102H0Z","idle":[-3,2,5.1]}
+    "unbound": {"width":198,"height":111,"part":"head","moving":"M146 30H198V76L158 79L146 66Z","pivot":[155,65],"angles":[-11.88,2.35],"duration":4200,"behind":true,"body":"M0 0H198V111H0Z M158 30H198V76L165 77L153 66Z","idle":[-4.12,1.65,6.08]},
+    "tare": {"width":158,"height":199,"part":"neck","moving":"M126 0H158V89L145 101L128 100L124 90L137 81L130 59Z","pivot":[142,89],"angles":[-5.53,3.53],"duration":4600,"behind":true,"body":"M0 0H158V199H0Z M126 0H158V78L146 90L136 92L135 82L137 79L130 59Z","idle":[-2.47,2.47,4.96]},
+    "richwife": {"width":200,"height":128,"part":"flipper","moving":"M113 93L141 92V104H170V128H108Z","pivot":[128,101],"angles":[-7.88,0],"duration":3000,"behind":true,"body":"M0 0H200V128H0Z M121 100L139 97V106H170V128H116V107Z","idle":[-4.12,0.0,4.64]},
+    "served": {"width":199,"height":119,"part":"tail","moving":"M0 0H27V27L17 48L16 76L12 102H0Z","pivot":[21,11],"angles":[11.7,-2.05],"duration":2800,"behind":true,"body":"M0 0H199V119H0Z M0 0H21L12 36L13 72L11 102H0Z","idle":[-4.95,3.3,4.08]}
   };
   const durations = { nello: 2400, somera: 3200, lym: 4600 };
   for (const [id, rig] of Object.entries(rigs)) durations[id] = Math.max(rig.duration, rig.head?.duration || 0);
@@ -107,7 +108,7 @@
   }
 
   function addIdleMotion(frame, id, index) {
-    const special = {lym: [-3, 3, 6.4], nello: [-2.5, 1, 4.1]};
+    const special = {lym: [-4.95, 4.95, 5.12], nello: [-4.12, 1.65, 3.28]};
     const origins = {'owl-head': '73% 36%', 'rabbit-ear': '32.3% 25.9%', 'butterfly-wing': '50% 57%', 'moth-wing': '53.27% 43.15%'};
     const joints = frame.querySelectorAll('.companion-joint, .owl-head, .rabbit-ear, .butterfly-wing, .moth-wing');
     joints.forEach((joint, jointIndex) => {
@@ -144,7 +145,7 @@
 
   function queueReaction(source) {
     const flutter = ['somera', 'jpress'].includes(source.dataset.id);
-    if (!flutter && (!source.querySelector('[data-motion="tail"]') || Math.random() > .35)) return;
+    if (!flutter && (!source.querySelector('[data-motion="tail"]') || Math.random() > .55)) return;
     reactions.set(source, window.setTimeout(() => {
       reactions.delete(source);
       if (!active.has(source) || active.size >= 3 || document.hidden || motion.matches || !guide.hidden) return;
@@ -159,7 +160,7 @@
       }
       if (!closest) return;
       const rig = rigs[closest.dataset.id];
-      const angles = (rig?.head || rig)?.angles || (closest.dataset.id === 'lym' ? [-15, 11] : [-9.5, 4]);
+      const angles = (rig?.head || rig)?.angles || (closest.dataset.id === 'lym' ? [-13.05, 9.05] : [-7.88, 3.35]);
       const target = closest.getBoundingClientRect();
       const transform = getComputedStyle(closest.querySelector('.companion-art')).transform;
       const mirrored = transform !== 'none' && new DOMMatrix(transform).a < 0;
@@ -170,7 +171,7 @@
     }, 550));
   }
 
-  function schedule(delay = 1600 + Math.random() * 700) {
+  function schedule(delay = 1100 + Math.random() * 600) {
     window.clearTimeout(restTimer);
     restTimer = null;
     if (document.hidden || motion.matches || !guide.hidden) return;
